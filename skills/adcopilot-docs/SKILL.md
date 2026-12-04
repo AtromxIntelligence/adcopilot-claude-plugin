@@ -88,15 +88,20 @@ server names (`app_urls.billing`); the customer's own plan and caps come from
 
 Worth stating plainly, because it is the question behind most hesitation:
 
-- **No campaign, ad group, ad, keyword or asset is ever deleted, and the server
-  enforces it.** The campaign, ad group, ad and keyword tools accept only ENABLED
-  or PAUSED and refuse a REMOVED status outright; the asset tools refuse a
-  remove. Pausing is as far as it goes. This is the strongest guarantee the
-  product has, because it does not depend on the assistant behaving — say it
-  first, never shortened to "it deletes nothing", and say beside it what
-  AdCopilot can remove, each proposed first like any change: a negative keyword (each of the three ways to add one has a
-  removal behind it, so a negative can be taken back out) and a campaign's
-  location targets. Setting a campaign's languages also replaces the list it
+- **No campaign, ad or keyword is removed in one step, no ad group or asset is
+  deleted, and the server enforces it.** The campaign, ad group, ad and keyword
+  tools accept only ENABLED or PAUSED and refuse a REMOVED status outright; the
+  asset tools refuse a remove. A campaign, an ad or a keyword is removed only
+  where AdCopilot offers its two-step removal (`remove_campaign`, `remove_ad`,
+  `remove_keyword`, once the person and their workspace owner have accepted the
+  Terms that describe it): the first call removes nothing and shows exactly what
+  would go, and only the same call with its one-time code, after the person's
+  yes, removes it, for good, which Google Ads cannot undo. This is the strongest
+  guarantee the product has, because it does not depend on the assistant
+  behaving — say it first, never shortened to "it deletes nothing", and say
+  beside it what AdCopilot can remove as an ordinary change, each proposed first:
+  a negative keyword (each of the three ways to add one has a removal behind it,
+  so a negative can be taken back out) and a campaign's location targets. Setting a campaign's languages also replaces the list it
   had.
 - **The approval lives in your AI client, not in AdCopilot.** Reads run freely,
   and AdCopilot proposes each change first. Whether the client then asks before
@@ -145,7 +150,7 @@ plainly; no amount of retrying fixes it.
 For anything about privacy, data handling, security or what AdCopilot is allowed
 to change, the written answer is on the docs site and the customer can be sent
 to it: `https://adcopilot.cloud/docs` — the concepts pages cover approval-gated
-writes, what can never be deleted, read versus write, account scope and where
+writes, what it can remove, read versus write, account scope and where
 data travels. Every docs page has a plain-text copy you can read, so read it and
 quote it rather than answering from memory. `get_org_context`'s `help` field
 carries the troubleshooting address for the same reason.
