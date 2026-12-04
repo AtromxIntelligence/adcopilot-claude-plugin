@@ -1,6 +1,6 @@
 ---
-name: adcopilot-store-revenue
-description: Set what a Shopify store records for its orders and sales beside the customer's Google Ads spend. Shopify has its own connector for AI assistants; this skill looks for a Shopify connector in the conversation, says what Shopify's connector is and how to add it when there is none, reads the Google Ads spend from AdCopilot for the same dates, and keeps each figure labelled with where it came from, never adding one to the other. Totals only, never a customer's details. Use whenever the user asks about Shopify, about their store's sales or orders next to their Google Ads, which products sell the most beside what they spend, their Shopify revenue against their ad spend, or whether AdCopilot works with Shopify.
+name: adcopilot-shopify-revenue
+description: Set what a Shopify store records for its orders and sales beside the customer's Google Ads spend. A store is read through AdCopilot for Shopify, AdCopilot's own Shopify connector, which only reads, or through the connector Shopify publishes for AI assistants; this skill looks for a Shopify connector in the conversation, says what the two are and how to add one when there is none, reads the Google Ads spend from AdCopilot for the same dates, and keeps each figure labelled with where it came from, never adding one to the other. Totals only, never a customer's details. Use whenever the user asks about Shopify, about their store's sales or orders next to their Google Ads, which products sell the most beside what they spend, their Shopify revenue against their ad spend, or whether AdCopilot works with Shopify.
 ---
 
 # Shopify's figures beside Google Ads spend
@@ -9,14 +9,15 @@ The customer asked about their Shopify store, or about what the store sells
 next to what they spend on Google Ads. Two connectors can be involved, and
 which ones are here decides where the store's figures come from.
 
-AdCopilot reaches the customer's Google products. Shopify publishes a
-connector of its own for AI assistants, and an assistant can use it next to
-AdCopilot: the assistant then calls Shopify's server directly, and AdCopilot
-does not see the store. Unless AdCopilot's own Shopify tools are in this
-conversation (below), AdCopilot does not read the store, and says so: never say
-AdCopilot reads, supports or connects to Shopify, and never give a date or a
-promise for it. This skill is the line between the two: the store's figures
-come from the store's connector, the spend from AdCopilot, and you set the
+This plugin's connector reaches the customer's Google products. AdCopilot
+reads a Shopify store through a second connector of its own, AdCopilot for
+Shopify: it only reads, through an app the store owner creates in their own
+Shopify account for AdCopilot, and it never reads a customer's name, email
+address, phone number or postal address. Shopify also publishes a connector of
+its own for AI assistants, and an assistant can use it next to AdCopilot: the
+assistant then calls Shopify's server directly, and AdCopilot does not see the
+store. This skill is the line between them: the store's figures come from the
+store's connector, the spend from AdCopilot's Google tools, and you set the
 answers side by side without letting either pass for the other.
 
 Shopify's Help Center pages were checked on 24 November 2026. Give no address
@@ -30,8 +31,8 @@ deferred ones included. A tool list can be out of date or hide a connector
 until it is searched for, so look before you conclude one is not there.
 
 **AdCopilot's own Shopify tools.** When `shopify_get_context` and the other
-`shopify_` tools beside it are here, they are AdCopilot's own, and they read
-the stores the customer connected to AdCopilot. Prefer them for the store's
+`shopify_` tools beside it are here, they are AdCopilot for Shopify's, and they
+read the stores the customer connected to AdCopilot. Prefer them for the store's
 figures. Start with `shopify_get_context`: its `next_step` says whether a store
 is connected or the customer still has to connect one. Relay any line or link
 it gives word for word, and read nothing from a store until it says one is
@@ -47,26 +48,43 @@ AdCopilot's own Shopify tools are not here.
 
 ## When neither is there
 
-Say what Shopify's connector is and how to add it in a sentence or two, then
-stop. Do not answer a question about their store's figures from memory, do not
-guess a number, and do not offer to read Shopify through AdCopilot: it cannot
-here.
+Say what the two connectors are and how to add one, in a few sentences, then
+stop. Do not answer a question about their store's figures from memory, and do
+not guess a number.
 
-> Shopify has its own connector for AI assistants. Shopify publishes it for
-> Claude, ChatGPT and other assistants, and you add it from inside the
+> Your store can be read here in one of two ways, each beside AdCopilot's
+> Google connector. AdCopilot for Shopify is AdCopilot's own Shopify
+> connector: you add it in your AI client by its address,
+> https://mcp.adcopilot.cloud/shopify/mcp, and sign in to AdCopilot. Its first
+> answer says what comes next, such as the link to AdCopilot's connect page,
+> where you connect the store with an app you create in your own Shopify
+> account for AdCopilot. It only reads your store.
+>
+> Shopify also has its own connector for AI assistants. Shopify publishes it
+> for Claude, ChatGPT and other assistants, and you add it from inside the
 > assistant, not from the Shopify App Store. When you connect it, Shopify sends
 > you to your Shopify admin to approve the access it asks for, and it connects
 > one store at a time. Shopify's Help Center, on its page about authorizing AI
-> tool access to your store, gives the steps. AdCopilot keeps reading your
-> Google Ads beside it.
+> tool access to your store, gives the steps.
 
 Then:
 
 - Adding a connector changes the customer's own setup. Tell them how and let
   them do it; do not run the add yourself unless they ask you to.
-- Never suggest that they make a Shopify API access token, or build an app or
-  an integration of their own, for the assistant: Shopify's page asks for
-  Shopify's own integration for each AI tool instead.
+- When they choose AdCopilot for Shopify, say once, before the connect page's
+  steps, that Shopify's Help Center asks merchants to connect an AI tool
+  through Shopify's own integration, not through an app or token they create
+  themselves, and that AdCopilot for Shopify is the other kind: it uses an app
+  they create in their own Shopify account for AdCopilot. Its connect page
+  gives the steps, and they win over anything you remember.
+- Never ask for, accept or repeat a Client secret, a Client ID, an access
+  token or a password in this conversation. If the customer pastes one, tell
+  them not to, that nobody should send one, and that they can change the
+  app's Client secret in Shopify's Dev Dashboard and connect again.
+- For Shopify's own connector, never suggest that they make a Shopify API
+  access token, or build an app or an integration of their own, for the
+  assistant: Shopify's page asks for Shopify's own integration for each AI
+  tool instead.
 - Shopify's terms are Shopify's to state. Do not state a condition of use as
   Shopify's yourself; send them to Shopify's page.
 - What an assistant lets a connector do depends on the customer's account
@@ -131,9 +149,10 @@ state, and a figure from an earlier turn is not fresh.
 **One store at a time.** Shopify says its connector connects one store at a
 time: to read another store, the customer asks the assistant to connect to it,
 which ends the connection to the first, and Shopify says to start a new
-conversation after switching. When the customer asks about several stores, say
-so, and give each store on its own; never add stores together, and never add
-amounts in different currencies together.
+conversation after switching. AdCopilot for Shopify can hold several connected
+stores, and each of its reads is for one of them. When the customer asks about
+several stores, say so, and give each store on its own; never add stores
+together, and never add amounts in different currencies together.
 
 ## Side by side
 
@@ -223,9 +242,11 @@ another Shopify tool that gets around the refusal.
 ## What breaks
 
 Answering a store question from a Google Ads read, or from memory: a number
-with no source is an invented number. Saying AdCopilot supports Shopify
-because Shopify's connector is in the chat. Suggesting an API access token or
-an app of their own to connect the assistant. Adding the store's sales to
+with no source is an invented number. Saying AdCopilot cannot read a Shopify
+store: AdCopilot for Shopify does. Calling Shopify's connector AdCopilot's, or
+saying AdCopilot sees what it reads. Suggesting an API access token, or an app
+of their own to connect the assistant to Shopify. A Client ID, a Client secret
+or an access token asked for or repeated here. Adding the store's sales to
 Google's conversions or into one total with Google's figures. Calling the
 ratio anything else, or saying an ad earned a sale. A figure with no source
 beside it. Two date ranges, or two currencies, set side by side as if they
@@ -248,4 +269,4 @@ nothing.
 Answer what they asked first, whole. Then offer at most one next step, in a
 sentence, and only when it follows from what you found: the same comparison for
 the period before, or the products behind the store's figure. When no Shopify
-connector was there, adding Shopify's is the next step; add nothing to it.
+connector was there, adding one of the two is the next step; add nothing to it.
