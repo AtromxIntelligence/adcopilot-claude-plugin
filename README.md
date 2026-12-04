@@ -210,10 +210,13 @@ They keep AdCopilot's own notes and never change Google Ads; every other Write/d
   the assistant's good manners. A campaign, an ad or a keyword is removed only
   where AdCopilot offers its two-step removal, once you and your workspace owner
   have accepted the Terms that describe it: the first call removes nothing and
-  shows exactly what would go, and only a second call with its one-time code,
-  after your yes, removes it, for good; a run marked as scheduled is refused. An
-  ad group or an asset is never deleted here. What it can remove as an ordinary
-  change, each proposed first: a negative keyword, since each of the three ways
+  shows exactly what would go, and only a second call with its one-time code
+  removes it, for good. The server holds the preview and the code, not your
+  yes: your assistant is told to send that second call only when you asked for
+  that removal and said yes to what was shown, and your AI client, when it is
+  set to ask before a write tool, is what shows it to you. A run marked as scheduled is
+  refused. An ad group or an asset is never deleted here. What it can remove as
+  an ordinary change, each proposed first: a negative keyword, since each of the three ways
   to add one has a removal behind it, so a negative can be taken back out —
   which is what makes "you can undo this" true when AdCopilot says it; and a
   location target on a campaign. Setting a campaign's languages replaces the
