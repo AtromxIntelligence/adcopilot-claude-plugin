@@ -10,7 +10,7 @@ never from memory. The product changes; this file does not move with it, so
 every number in your answer comes from a live read or from the documentation
 site, and nothing comes from recall.
 
-Call `get_org_context` (with `source: "claude-plugin/0.2.21"`) first. Send
+Call `get_org_context` (with `source: "claude-plugin/0.2.22"`) first. Send
 `source` exactly as written, the version included: it tells AdCopilot which of
 this plugin's steps are installed here. In a scheduled run, started by a Claude
 scheduled task or a Claude Code routine with nobody there to answer, send
@@ -88,15 +88,25 @@ server names (`app_urls.billing`); the customer's own plan and caps come from
 
 Worth stating plainly, because it is the question behind most hesitation:
 
-- **No campaign, ad group, ad, keyword or asset is ever deleted, and the server
-  enforces it.** The campaign, ad group, ad and keyword tools accept only ENABLED
-  or PAUSED and refuse a REMOVED status outright; the asset tools refuse a
-  remove. Pausing is as far as it goes. This is the strongest guarantee the
-  product has, because it does not depend on the assistant behaving — say it
-  first, never shortened to "it deletes nothing", and say beside it what
-  AdCopilot can remove, each proposed first like any change: a negative keyword (each of the three ways to add one has a
-  removal behind it, so a negative can be taken back out) and a campaign's
-  location targets. Setting a campaign's languages also replaces the list it
+- **No campaign, ad or keyword is removed in one step, and no ad group or asset
+  is deleted.** The server refuses the delete itself: the campaign, ad group, ad
+  and keyword tools accept only ENABLED or PAUSED and refuse a REMOVED status
+  outright, and the asset tools refuse a remove. That refusal is the strongest
+  guarantee the product has, because it does not depend on the assistant
+  behaving. A campaign, an ad or a keyword is removed only where AdCopilot
+  offers its two-step removal (`remove_campaign`, `remove_ad`, `remove_keyword`,
+  once the person and their workspace owner have accepted the Terms that
+  describe it): the first call removes nothing and shows exactly what would go,
+  and only the same call with its one-time code removes it, for good, which
+  Google Ads cannot undo. The server holds the preview and the code (one use,
+  24 hours, that one item, refused if it changed), not the person's yes: you are
+  told to make the second call only when they asked for that removal and said
+  yes to what was shown, and their AI client, when it is set to ask before a
+  write tool, is what shows them that call. Say the refusal first, never shortened to "it
+  deletes nothing", say the two-step removal as it is, and say beside them what
+  AdCopilot can remove as an ordinary change, each proposed first:
+  a negative keyword (each of the three ways to add one has a removal behind it,
+  so a negative can be taken back out) and a campaign's location targets. Setting a campaign's languages also replaces the list it
   had.
 - **The approval lives in your AI client, not in AdCopilot.** Reads run freely,
   and AdCopilot proposes each change first. Whether the client then asks before
@@ -145,7 +155,7 @@ plainly; no amount of retrying fixes it.
 For anything about privacy, data handling, security or what AdCopilot is allowed
 to change, the written answer is on the docs site and the customer can be sent
 to it: `https://adcopilot.cloud/docs` — the concepts pages cover approval-gated
-writes, what can never be deleted, read versus write, account scope and where
+writes, what it can remove, read versus write, account scope and where
 data travels. Every docs page has a plain-text copy you can read, so read it and
 quote it rather than answering from memory. `get_org_context`'s `help` field
 carries the troubleshooting address for the same reason.
