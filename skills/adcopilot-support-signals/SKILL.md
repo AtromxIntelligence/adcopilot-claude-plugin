@@ -1,6 +1,6 @@
 ---
 name: adcopilot-support-signals
-description: Set the counts from the customer's Gorgias help desk beside their Google Ads spend, such as tickets per product, per topic or per week next to what the same products and weeks spent. Gorgias has its own connector for AI assistants; this skill checks whether it is in the conversation, says how to add it when it is not, reads the spend from AdCopilot, and keeps each figure labelled with where it came from. Counts only, never a shopper's details. Use whenever the user asks about Gorgias, about support tickets or complaints next to their Google Ads, whether they advertise a product people complain about, whether an offer broke after a campaign started, what shoppers ask before they order, or whether AdCopilot works with Gorgias.
+description: Set the counts from the customer's Gorgias help desk beside their Google Ads spend, such as tickets per product, per topic or per week next to what the same products and weeks spent. Gorgias has its own connector for AI assistants, which is not part of this plugin; this skill checks whether it is in the conversation, says that AdCopilot does not read Gorgias when it is not, reads the spend from AdCopilot, and keeps each figure labelled with where it came from. Counts only, never a shopper's details. Use whenever the user asks about Gorgias, about support tickets or complaints next to their Google Ads, whether they advertise a product people complain about, whether an offer broke after a campaign started, what shoppers ask before they order, or whether AdCopilot works with Gorgias.
 ---
 
 # Gorgias's counts beside Google Ads spend
@@ -18,8 +18,8 @@ desk, AdCopilot answers for Google Ads, and you set the answers side by side
 without letting either pass for the other.
 
 Gorgias's pages were checked on 21 November 2026. Give no address for
-Gorgias's connector or for its pages from memory: say where Gorgias publishes
-them.
+Gorgias's connector or for Gorgias's pages, and no steps for adding,
+installing or connecting its connector.
 
 ## Look for Gorgias's connector first
 
@@ -32,31 +32,30 @@ it is searched for, so look before you conclude it is not there.
 
 ## When it is not there
 
-Say what it is and how to add it in a sentence or two, then stop. Do not
+Say that AdCopilot does not read Gorgias, what Gorgias's own connector is and
+that it is not part of this plugin, in a sentence or two, then stop. Give no
+address, command or steps for adding, installing or connecting it. Do not
 answer a question about their tickets from memory, do not guess a number, and
 do not offer to read Gorgias through AdCopilot: it cannot.
 
-> Gorgias has its own connector for AI assistants, Gorgias MCP. In Claude you
-> find it among the connectors you can add by searching for Gorgias, connect
-> it, and approve access on Gorgias's own page with your help desk's address;
-> Gorgias's help center, on its page about connecting your AI assistant to
-> Gorgias, gives the steps for ChatGPT and other assistants. AdCopilot keeps
+> AdCopilot does not read Gorgias. Gorgias has its own connector for AI
+> assistants, Gorgias MCP, and it is not part of this plugin. Gorgias says
+> what its connector can do follows your role in Gorgias. AdCopilot keeps
 > reading your Google Ads beside it.
 
 Then:
 
-- Adding a connector changes the customer's own setup. Tell them how and let
-  them do it; do not run the add yourself unless they ask you to.
+- Do not add, install or connect a connector yourself, and give no address,
+  command or steps for one.
 - Gorgias's terms are Gorgias's to state. Gorgias says what its connector can
   do follows the person's role in Gorgias, and that some actions need a Lead
-  or Admin role; where an organization runs Claude, an owner there may first
-  have to switch the connector on for everyone. Do not state any other
-  condition of use as Gorgias's yourself; send them to Gorgias's page.
+  or Admin role. Do not state any other condition of use as Gorgias's
+  yourself; send them to Gorgias's page.
 - What an assistant lets a connector do depends on the customer's account
   with that assistant, and the assistant's maker sets it. Do not promise more
   than Gorgias's page says.
-- Once they say it is added, look for its tools again before you go on. If
-  they are still not here, say so plainly.
+- If they say Gorgias's connector is now in the conversation, look for its
+  tools again before you go on. If they are still not here, say so plainly.
 
 ## When it is there
 
@@ -225,7 +224,9 @@ nobody filled in. A figure with no source beside it. Two date ranges set side
 by side as if they were one. Ad-comment counts from Meta's platforms beside a
 Google Ads figure. A ticket's words, or a shopper's or an agent's name, email
 address or phone number, in the answer. Anything read from Gorgias in an
-AdCopilot tool call, a saved note included. One yes for two platforms.
+AdCopilot tool call, a saved note included. One yes for two platforms. An
+address, a command or steps for adding, installing or connecting Gorgias's
+connector, which is not part of this plugin.
 
 ## When the day runs out
 
@@ -240,5 +241,4 @@ nothing.
 Answer what they asked first, whole. Then offer at most one next step, in a
 sentence, and only when it follows from what you found: the same counts for the
 weeks before, or the product or topic behind the biggest change. When
-Gorgias's connector was not there, adding it is the next step; add nothing to
-it.
+Gorgias's connector was not there, offer nothing more.

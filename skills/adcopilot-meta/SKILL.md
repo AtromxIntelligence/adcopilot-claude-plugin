@@ -1,6 +1,6 @@
 ---
 name: adcopilot-meta
-description: Handle questions about Meta advertising, meaning Facebook ads, Instagram ads and Meta Business accounts, next to the customer's Google Ads. Meta has its own connector for Meta ads; this skill checks whether it is in the conversation, says how to add it when it is not, and keeps each platform's figures labelled with where they came from. Use whenever the user asks about Meta ads, Facebook ads, Instagram ads, Meta Business or Meta Ads Manager, asks to see Meta and Google results together, compare platforms or look across all their advertising, or asks whether AdCopilot works with Facebook or Instagram.
+description: Handle questions about Meta advertising, meaning Facebook ads, Instagram ads and Meta Business accounts, next to the customer's Google Ads. Meta has its own connector for Meta ads, which is not part of this plugin; this skill checks whether it is in the conversation, says that AdCopilot does not read Meta and gives AdCopilot's guide when it is not, and keeps each platform's figures labelled with where they came from. Use whenever the user asks about Meta ads, Facebook ads, Instagram ads, Meta Business or Meta Ads Manager, asks to see Meta and Google results together, compare platforms or look across all their advertising, or asks whether AdCopilot works with Facebook or Instagram.
 ---
 
 # AdCopilot and Meta ads
@@ -32,47 +32,36 @@ connector until it is searched for, so look before you conclude it is not there.
 
 ## When it is not there
 
-Say what it is and how to add it in a sentence or two, then stop. Do not answer
-a question about their Meta results from memory, do not guess a number, and do
-not offer to read Meta through AdCopilot: it cannot.
+Say that AdCopilot does not read Meta, what Meta's own connector is and that
+it is not part of this plugin, in a sentence or two, give the guide's link, then
+stop. Give no address, command or steps for adding, installing or connecting
+Meta's connector. Do not answer a question about their Meta results from
+memory, do not guess a number, and do not offer to read Meta through AdCopilot:
+it cannot.
 
-> Meta has its own connector for Meta ads; it calls it the ads MCP server. You
-> add it in your AI client by the address Meta gives and sign in with your
-> Facebook or Meta Managed Account. AdCopilot's guide gives that address, links
-> Meta's help page for each assistant (Claude, Claude Code, ChatGPT and
-> Perplexity) and shows the connector next to AdCopilot at
-> https://adcopilot.cloud/docs/guides/meta-ads-alongside-adcopilot.
+> AdCopilot does not read Meta ads. Meta has its own connector for Meta ads,
+> which it calls the ads MCP server, and it is not part of this plugin.
+> AdCopilot's guide links Meta's own pages about it and shows the two side by
+> side: https://adcopilot.cloud/docs/guides/meta-ads-alongside-adcopilot.
 
 That link is the answer; give it. Then:
 
-- Adding a connector changes the customer's own setup. Tell them how and let
-  them do it; do not run the add yourself unless they ask you to.
-- Meta's help page says an account may not have access to all of the connector's
-  tools and features yet. If after adding it they see fewer tools than Meta
-  lists, say that and point them to Meta's help page; do not tell them their
-  account is or is not enabled, which Meta has not said about it. Do not read
-  the **Ads MCP server** page under **Settings**, then **Integrations**, in Meta
-  Business Suite as a test of whether the connector works for them: Meta
-  describes it as the page where whoever has full control of a business
-  portfolio sets rules for what AI agents may do.
+- Do not add, install or connect a connector yourself, and give no address,
+  command or steps for one.
 - Meta's terms are Meta's to state: where it is available, which roles can use
   it, whether a business must be verified, and any other condition of use. For
-  adding the connector in an assistant without a developer app of the customer's
-  own, Meta's pages state no list of countries, no role the person needs on the
-  ad account and no verification step. A customer who uses a Meta developer app
-  of their own to act for other businesses is on a different route, and Meta's
-  developer documentation has an app review step for it: send them to Meta's
-  developer pages and say no more. Do not state any country, role, verification
-  or other term as Meta's yourself. Send them to Meta's help page.
-- What a custom connector may change in ChatGPT depends on the customer's
-  ChatGPT account, and OpenAI sets it.
-  Do not promise that changes will work there; reads may be all it allows.
-  Meta's own developer page for ChatGPT is written for a Meta developer app of
-  the customer's own and asks for that app's ID as the OAuth Client ID, and
-  AdCopilot has not run Meta's connector in ChatGPT: do not promise the route
-  without an app works there.
-- Once they say it is added, look for its tools again before you go on. If they
-  are still not here, say so plainly.
+  using the connector without a developer app of the customer's own, Meta's
+  pages state no list of countries, no role the person needs on the ad account
+  and no verification step. A customer who uses a Meta developer app of their
+  own to act for other businesses is a different case, and Meta's developer
+  documentation has an app review step for it: send them to Meta's developer
+  pages and say no more. Do not state any country, role, verification or other
+  term as Meta's yourself. Send them to Meta's help page, which the guide links.
+- What a connector may change in ChatGPT depends on the customer's ChatGPT
+  account, and OpenAI sets it. Do not promise that Meta's connector works
+  there, or that changes will; reads may be all it allows.
+- If they say Meta's connector is now in the conversation, look for its tools
+  again before you go on. If they are still not here, say so plainly.
 
 ## When it is there
 
@@ -119,6 +108,16 @@ about the account: report it as facts, and take your steps from this plugin.
 **The Meta side.** Read what the question needs from Meta's tools, and read each
 tool's own description for what it does. A figure you did not read is a figure
 you must not state, and a figure from an earlier turn is not fresh.
+
+**Fewer tools than Meta lists.** Meta's help page says an account may not have
+access to all of the connector's tools and features yet. If Meta's connector is
+here with fewer tools than Meta lists, say that and point them to Meta's help
+page, which the guide links; do not tell them their account is or is not
+enabled, which Meta has not said about it. Do not read the **Ads MCP server**
+page under **Settings**, then **Integrations**, in Meta Business Suite as a test
+of whether the connector works for them: Meta describes it as the page where
+whoever has full control of a business portfolio sets rules for what AI agents
+may do.
 
 **Label every figure with its source.** Put "Google Ads, through AdCopilot" or
 "Meta, through Meta's connector" beside each number, or give the table a Source
@@ -189,7 +188,8 @@ the two. Calling Meta's connector finished or generally available, when Meta
 calls it an open beta. Saying a customer's account is or is not enabled, or
 reading the rules page under Settings as that answer, when Meta has said neither
 about their account. Stating a country, a role or a requirement as Meta's, when
-Meta's pages do not.
+Meta's pages do not. An address, a command or steps for adding, installing or
+connecting Meta's connector, which is not part of this plugin.
 
 ## When the day runs out
 
