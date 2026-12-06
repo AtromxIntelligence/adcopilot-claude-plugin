@@ -1,6 +1,6 @@
 ---
 name: adcopilot-email-revenue
-description: Set what Klaviyo records for the customer's emails and texts beside their Google Ads spend. Klaviyo has its own connector for AI assistants; this skill checks whether it is in the conversation, says how to add it when it is not, reads the Google Ads spend from AdCopilot for the same dates, and keeps each figure labelled with where it came from, never adding one to the other. Use whenever the user asks about Klaviyo, about email or SMS revenue next to their Google Ads, which Klaviyo flows or campaigns bring in the most, how big their Klaviyo segments are for retargeting or exclusions, or whether AdCopilot works with Klaviyo.
+description: Set what Klaviyo records for the customer's emails and texts beside their Google Ads spend. Klaviyo has its own connector for AI assistants, which is not part of this plugin; this skill checks whether it is in the conversation, says that AdCopilot does not read Klaviyo when it is not, reads the Google Ads spend from AdCopilot for the same dates, and keeps each figure labelled with where it came from, never adding one to the other. Use whenever the user asks about Klaviyo, about email or SMS revenue next to their Google Ads, which Klaviyo flows or campaigns bring in the most, how big their Klaviyo segments are for retargeting or exclusions, or whether AdCopilot works with Klaviyo.
 ---
 
 # Klaviyo's figures beside Google Ads spend
@@ -18,8 +18,9 @@ AdCopilot answers for Google Ads, and you set the answers side by side without
 letting either pass for the other.
 
 Klaviyo's pages were checked on 21 November 2026. Give no address for
-Klaviyo's connector or for its pages from memory: say where Klaviyo publishes
-them.
+Klaviyo's connector or for Klaviyo's pages, and no steps for adding,
+installing or connecting its connector. When you send them to Klaviyo's page,
+say only that Klaviyo's developer documentation describes its connector.
 
 ## Look for Klaviyo's connector first
 
@@ -32,37 +33,37 @@ searched for, so look before you conclude it is not there.
 
 ## When it is not there
 
-Say what it is and how to add it in a sentence or two, then stop. Do not
+Say that AdCopilot does not read Klaviyo, what Klaviyo's own connector is and
+that it is not part of this plugin, in a sentence or two, then stop. Give no
+address, command or steps for adding, installing or connecting it. Do not
 answer a question about their Klaviyo figures from memory, do not guess a
 number, and do not offer to read Klaviyo through AdCopilot: it cannot.
 
-> Klaviyo has its own connector for AI assistants, which it calls the Klaviyo
-> MCP server. In Claude it is in the list of connectors you can add, and you
-> allow it by signing in to your Klaviyo account; Klaviyo's developer
-> documentation, on its page about connecting to the Klaviyo MCP server, gives
-> the steps for ChatGPT and other assistants. Klaviyo says it is for people
-> with an Owner, Admin or Manager role in the Klaviyo account. AdCopilot keeps
-> reading your Google Ads beside it.
+> AdCopilot does not read Klaviyo. Klaviyo has its own connector for AI
+> assistants, which it calls the Klaviyo MCP server, and it is not part of this
+> plugin. Klaviyo's developer documentation describes it. Klaviyo says it is
+> for people with an Owner, Admin or Manager role in the Klaviyo account.
+> AdCopilot keeps reading your Google Ads beside it.
 
 Then:
 
-- Adding a connector changes the customer's own setup. Tell them how and let
-  them do it; do not run the add yourself unless they ask you to.
+- Do not add, install or connect a connector yourself, and give no address,
+  command or steps for one.
 - Klaviyo's terms are Klaviyo's to state. Beyond the roles Klaviyo names
   above, do not state a condition of use as Klaviyo's yourself; send them to
   Klaviyo's page.
 - What an assistant lets a connector do depends on the customer's account
   with that assistant, and the assistant's maker sets it. Do not promise more
   than Klaviyo's page says.
-- Once they say it is added, look for its tools again before you go on. If
-  they are still not here, say so plainly.
+- If they say Klaviyo's connector is now in the conversation, look for its
+  tools again before you go on. If they are still not here, say so plainly.
 
 ## When it is there
 
 Read Klaviyo from Klaviyo's tools and Google Ads from AdCopilot's. The two
 connectors do not talk to each other.
 
-**The Google side.** Call `get_org_context` with `source: "claude-plugin/0.2.22"`
+**The Google side.** Call `get_org_context` with `source: "claude-plugin/0.2.23"`
 first, before any other AdCopilot tool, whenever Google figures are part of the
 answer. Send `source` exactly as written, the version included: it tells
 AdCopilot which of this plugin's steps are installed here. In a scheduled run,
@@ -211,7 +212,9 @@ sale. A figure with no source beside it. Two date ranges, or two currencies,
 set side by side as if they were one. Klaviyo's figures beside Meta's, or in
 one table with another email or CRM tool's. Anything read from Klaviyo in an
 AdCopilot tool call, a saved note included. A person's name, email address or
-phone number from Klaviyo in the answer. One yes for two platforms.
+phone number from Klaviyo in the answer. One yes for two platforms. An
+address, a command or steps for adding, installing or connecting Klaviyo's
+connector, which is not part of this plugin.
 
 ## When the day runs out
 
@@ -226,5 +229,4 @@ nothing.
 Answer what they asked first, whole. Then offer at most one next step, in a
 sentence, and only when it follows from what you found: the same comparison for
 the period before, or the campaigns or flows behind Klaviyo's figure. When
-Klaviyo's connector was not there, adding it is the next step; add nothing to
-it.
+Klaviyo's connector was not there, offer nothing more.
