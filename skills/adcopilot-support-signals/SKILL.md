@@ -19,7 +19,8 @@ without letting either pass for the other.
 
 Gorgias's pages were checked on 21 November 2026. Give no address for
 Gorgias's connector or for Gorgias's pages, and no steps for adding,
-installing or connecting its connector.
+installing or connecting its connector. When you send them to Gorgias's page,
+say only that Gorgias's help center describes its connector.
 
 ## Look for Gorgias's connector first
 
@@ -39,9 +40,9 @@ answer a question about their tickets from memory, do not guess a number, and
 do not offer to read Gorgias through AdCopilot: it cannot.
 
 > AdCopilot does not read Gorgias. Gorgias has its own connector for AI
-> assistants, Gorgias MCP, and it is not part of this plugin. Gorgias says
-> what its connector can do follows your role in Gorgias. AdCopilot keeps
-> reading your Google Ads beside it.
+> assistants, Gorgias MCP, and it is not part of this plugin. Gorgias's help
+> center describes it, and Gorgias says what its connector can do follows your
+> role in Gorgias. AdCopilot keeps reading your Google Ads beside it.
 
 Then:
 

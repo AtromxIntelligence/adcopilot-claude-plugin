@@ -19,7 +19,8 @@ letting either pass for the other.
 
 Klaviyo's pages were checked on 21 November 2026. Give no address for
 Klaviyo's connector or for Klaviyo's pages, and no steps for adding,
-installing or connecting its connector.
+installing or connecting its connector. When you send them to Klaviyo's page,
+say only that Klaviyo's developer documentation describes its connector.
 
 ## Look for Klaviyo's connector first
 
@@ -40,8 +41,9 @@ number, and do not offer to read Klaviyo through AdCopilot: it cannot.
 
 > AdCopilot does not read Klaviyo. Klaviyo has its own connector for AI
 > assistants, which it calls the Klaviyo MCP server, and it is not part of this
-> plugin. Klaviyo says it is for people with an Owner, Admin or Manager role in
-> the Klaviyo account. AdCopilot keeps reading your Google Ads beside it.
+> plugin. Klaviyo's developer documentation describes it. Klaviyo says it is
+> for people with an Owner, Admin or Manager role in the Klaviyo account.
+> AdCopilot keeps reading your Google Ads beside it.
 
 Then:
 

@@ -23,7 +23,9 @@ letting either pass for the other.
 
 Shopify's Help Center pages were checked on 24 November 2026. Give no address
 for either connector or for Shopify's pages, and no command or steps for
-adding, installing or connecting either of them.
+adding, installing or connecting either of them. When you send them to
+Shopify's page, say only that Shopify's Help Center describes Shopify's
+connector.
 
 ## Look for a Shopify connector first
 
@@ -71,8 +73,9 @@ question about their store's figures from memory, and do not guess a number.
 > can be read beside them in one of two ways, and neither is part of this
 > plugin. AdCopilot for Shopify is a separate AdCopilot plugin: it only reads
 > your store, through an app you create in your own Shopify account for
-> AdCopilot. Shopify also has its own connector for AI assistants, and Shopify
-> says it connects one store at a time.
+> AdCopilot. Shopify also has its own connector for AI assistants, which
+> Shopify's Help Center describes, and Shopify says it connects one store at a
+> time.
 
 Then:
 
