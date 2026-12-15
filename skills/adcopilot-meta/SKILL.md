@@ -30,7 +30,7 @@ through AdCopilot: it cannot.
 Read Google from AdCopilot's tools; every Meta figure is labelled with where it
 came from.
 
-**The Google side.** Call `get_org_context` with `source: "claude-plugin/0.2.23"`
+**The Google side.** Call `get_org_context` with `source: "claude-plugin/0.2.24"`
 first, before any other AdCopilot tool, whenever Google figures are part of the
 answer. Send `source` exactly as written, the version included: it tells
 AdCopilot which of this plugin's steps are installed here. In a scheduled run,
